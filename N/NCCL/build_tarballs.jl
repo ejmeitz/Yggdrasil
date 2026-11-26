@@ -92,7 +92,7 @@ case "${bb_full_target}" in
 esac
 
 for sm in ${sms}; do
-    make -j ${nproc} ir.llvm_ir CUDA_HOME=${CUDA_HOME} BITCODE_LIB_ARCH=sm_${sm} CLANG="clang -include new"
+    make -j ${nproc} ir.llvm_ir CUDA_HOME=${CUDA_HOME} BITCODE_LIB_ARCH=sm_${sm} CLANG="clang -include $(clang -print-resource-dir)/include/cuda_wrappers/new"
     install -Dvm 644 build/lib/libnccl_device.bc "${libdir}/libnccl_device.sm_${sm}.bc"
     make ir.clean
 done
